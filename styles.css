@@ -644,13 +644,14 @@ p {
 
 .carousel-track {
     display: flex;
-    width: 300%;
+    /* --slide-count is set on the track in the HTML, so slides can be added without CSS changes */
+    width: calc(100% * var(--slide-count, 3));
     height: 100%;
     transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .carousel-slide {
-    flex: 0 0 33.333%;
+    flex: 0 0 calc(100% / var(--slide-count, 3));
     position: relative;
     height: 100%;
     overflow: hidden;
@@ -665,6 +666,34 @@ p {
 
 .carousel-slide:hover img {
     transform: scale(1.05);
+}
+
+/* Tall or very wide photos: show the whole photo over a blurred copy instead of cropping */
+.carousel-slide.is-contain {
+    background: #2b1f17;
+}
+
+.carousel-slide.is-contain::before {
+    content: "";
+    position: absolute;
+    inset: -30px;
+    background: var(--blur) center / cover no-repeat;
+    filter: blur(24px) brightness(0.75);
+}
+
+.carousel-slide picture {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.carousel-slide.is-contain img {
+    object-fit: contain;
+}
+
+.carousel-slide.is-contain:hover img {
+    transform: none;
 }
 
 .carousel-caption {
@@ -789,7 +818,7 @@ p {
     }
 
     .carousel-caption {
-        padding: 2rem 1.5rem 1.5rem;
+        padding: 2rem 1.5rem 2.75rem;
     }
 
     .carousel-caption h3 {
